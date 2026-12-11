@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Club — compte confirmé</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: "Segoe UI", system-ui, sans-serif;
+    color: #fff; background: radial-gradient(1200px 600px at 20% 0%, rgba(255,106,36,.35), transparent 60%), #070b12; }
+  .card { width: min(460px, 92vw); padding: 36px 32px; border-radius: 20px; text-align: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14);
+    border-top-color: rgba(255,255,255,.3); backdrop-filter: blur(10px); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .logo { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; font-weight: 900; font-style: italic;
+    font-size: 26px; color: #111; background: linear-gradient(180deg, #ff8c33, #ee5414); margin-bottom: 18px; }
+  h1 { margin: 0 0 10px; font-size: 24px; font-style: italic; letter-spacing: .02em; }
+  p { margin: 0 0 8px; color: #c3cad6; line-height: 1.5; }
+  .err h1 { color: #ff8a80; }
+  .flag { height: 10px; margin: 22px auto 0; width: 160px; border-radius: 3px;
+    background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 10px 10px; opacity: .8; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="logo">DC</div>
+    <h1 id="t">Compte confirmé</h1>
+    <p id="m">Retourne dans Drive Club et connecte-toi : Réglages → Compte.</p>
+    <p id="en" style="font-size:13px;opacity:.7">Account confirmed — go back to Drive Club and sign in.</p>
+    <div class="flag"></div>
+  </div>
+<script>
+  // Supabase renvoie les erreurs dans l'ancre (#error=…&error_code=…). On n'affiche rien d'autre et on n'envoie rien.
+  var h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("error")) {
+    document.getElementById("card").classList.add("err");
+    document.getElementById("t").textContent = "Lien expiré ou déjà utilisé";
+    document.getElementById("m").textContent = "Essaie de te connecter dans Drive Club. Si ça ne passe pas, recrée le compte pour recevoir un nouveau lien.";
+    document.getElementById("en").textContent = "Link expired or already used — try signing in, or sign up again for a new link.";
+  }
+  history.replaceState(null, "", location.pathname);   // retire le jeton de l'adresse
+</script>
+</body>
+</html>
